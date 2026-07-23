@@ -1,0 +1,2 @@
+# This app uses only the Python standard library — no packages needed.
+# The file exists so Render detects a Python project.

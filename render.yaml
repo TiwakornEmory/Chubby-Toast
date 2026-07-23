@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: chubby-toast
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: ADMIN_PIN
+        value: "2580"

@@ -1,0 +1,296 @@
+{
+  "restaurant": {
+    "name": "Chubby Toast",
+    "tagline": "Brioche toasts, rice bowls, matcha & smoothies — South Yarra",
+    "phone": "(03) 9008 4582",
+    "address": "7A Claremont St, South Yarra VIC 3141",
+    "currency": "AUD",
+    "hours_text": "Mon–Sat 9:30am – 6:00pm · Sun 9:30am – 4:00pm",
+    "instagram": "https://www.instagram.com/chubbytoast.mel/",
+    "maps_url": "https://www.google.com/maps/dir//Chubby+Toast,+7+Claremont+St,+South+Yarra+VIC+3141/@-37.6865162,145.060364,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x6ad6437909eff2c5:0x2790fcbc1c5bcfd8!2m2!1d144.9935025!2d-37.8381775?entry=ttu&g_ep=EgoyMDI2MDcxOS4wIKXMDSoASAFQAw%3D%3D",
+    "maps_embed_query": "Chubby Toast, 7A Claremont St, South Yarra VIC 3141",
+    "delivery": [
+      { "name": "Uber Eats", "url": "https://www.ubereats.com/au/store/chubby-toast/yBu6lf28SXeyvGm0hLl8hQ", "emoji": "🛵", "color": "#06C167" },
+      { "name": "DoorDash", "url": "https://www.doordash.com/store/chubbytoast-south-yarra-38010727/", "emoji": "🚗", "color": "#FF3008" },
+      { "name": "HungryPanda", "url": "", "emoji": "🐼", "color": "#E4002B" }
+    ],
+    "reviews": {
+      "rating": 4.9,
+      "count": 22,
+      "rating_source": "Uber Eats",
+      "google_url": "https://share.google/oIGxilB1j5P5BSfNC",
+      "ubereats_url": "https://www.ubereats.com/au/store/chubby-toast/yBu6lf28SXeyvGm0hLl8hQ",
+      "quotes": []
+    },
+    "banner": "/img/brand-banner.jpg",
+    "gallery": []
+  },
+  "pickup": {
+    "open": "09:30",
+    "close": "18:00",
+    "slot_minutes": 15,
+    "lead_minutes": 20,
+    "days_ahead": 7,
+    "closed_days": [],
+    "overrides": {
+      "sunday": {
+        "open": "09:30",
+        "close": "16:00"
+      }
+    }
+  },
+  "categories": [
+    {
+      "name": "Sandwiches",
+      "items": [
+        {
+          "id": "wagyu-teriyaki-sandwich",
+          "name": "Wagyu Teriyaki Sandwich",
+          "desc": "Brioche, wagyu beef, fried egg, avocado, mixed salad and caramelised onion",
+          "price": 1950,
+          "img": "/img/wagyu-teriyaki-sandwich.jpg"
+        },
+        {
+          "id": "pork-patties-sandwich",
+          "name": "Pork Patties Sandwich",
+          "desc": "Brioche, pork patty, egg, mixed salad, mayonnaise, chilli jam, caramelised onion and cheese",
+          "price": 1900,
+          "img": "/img/pork-patties-sandwich.jpg"
+        },
+        {
+          "id": "grilled-chicken-sandwich",
+          "name": "Grilled Chicken Sandwich",
+          "desc": "Sourdough, chicken, tomato, mixed salad, feta cheese, beetroot and yoghurt sauce",
+          "price": 1850,
+          "img": "/img/grilled-chicken-sandwich.jpg"
+        },
+        {
+          "id": "pork-kimchi-sandwich",
+          "name": "Pork Kimchi Sandwich",
+          "desc": "Pork belly, kimchi, fried egg and caramelised onion",
+          "price": 1850,
+          "img": "/img/pork-kimchi-sandwich.jpg"
+        },
+        {
+          "id": "spicy-prawn-sandwich",
+          "name": "Spicy Prawn Sandwich",
+          "desc": "Brioche, prawn, mixed salad, mayonnaise, tobiko, cucumber pickle and dill",
+          "price": 1800,
+          "img": "/img/spicy-prawn-sandwich.jpg"
+        },
+        {
+          "id": "spicy-tuna-melt-sandwich",
+          "name": "Spicy Tuna Melt Sandwich",
+          "desc": "Sourdough, spicy tuna, American cheese and dill",
+          "price": 1700,
+          "img": "/img/spicy-tuna-melt-sandwich.jpg"
+        },
+        {
+          "id": "smoked-bacon-pocket-sandwich",
+          "name": "Smoked Bacon Pocket Sandwich",
+          "desc": "Brioche, bacon, egg, cheese and smoked mayonnaise",
+          "price": 1700,
+          "img": "/img/smoked-bacon-pocket-sandwich.jpg"
+        },
+        {
+          "id": "tuna-corn-sandwich",
+          "name": "Tuna Corn Sandwich",
+          "desc": "Sourdough, tuna, corn, mayonnaise, onions, avocado and tobiko",
+          "price": 1700,
+          "img": "/img/tuna-corn-sandwich.jpg"
+        },
+        {
+          "id": "miso-mushroom-melt-sandwich",
+          "name": "Miso Mushroom Melt Sandwich",
+          "desc": "Miso mushrooms, melted cheese and caramelised onions",
+          "price": 1650,
+          "img": "/img/miso-mushroom-melt-sandwich.jpg"
+        },
+        {
+          "id": "chicken-mayonnaise-sandwich",
+          "name": "Chicken Mayonnaise Sandwich",
+          "desc": "Turkish bread, chicken, mixed salad, olive, mayonnaise and avocado",
+          "price": 1650,
+          "img": "/img/chicken-mayonnaise-sandwich.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Rice Bowls",
+      "items": [
+        {
+          "id": "waygyu-yakiniku-rice-bowl",
+          "name": "Wagyu Yakiniku Rice Bowl",
+          "desc": "Wagyu yakiniku beef on rice, topped with a fried egg, seaweed salad, tobiko and mixed greens",
+          "price": 1800,
+          "img": "/img/waygyu-yakiniku-rice-bowl.jpg"
+        },
+        {
+          "id": "pork-kimchi-rice-bowl",
+          "name": "Pork Kimchi Rice Bowl",
+          "desc": "Savoury pork with spicy kimchi over rice",
+          "price": 1800,
+          "img": "/img/pork-kimchi-rice-bowl.jpg"
+        },
+        {
+          "id": "karakaage-rice-bowl",
+          "name": "Karaage Rice Bowl",
+          "desc": "Crispy Japanese-style fried chicken on rice",
+          "price": 1800,
+          "img": "/img/karakaage-rice-bowl.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Matcha",
+      "items": [
+        {
+          "id": "matcha-latte",
+          "name": "Matcha Latte",
+          "desc": "Creamy blend of matcha and milk, smooth and earthy in every sip",
+          "price": 700,
+          "img": "/img/matcha-latte.jpg"
+        },
+        {
+          "id": "matcha-mango",
+          "name": "Matcha Mango",
+          "desc": "A delightful blend of matcha and mango — earthy meets tropical",
+          "price": 800,
+          "img": "/img/matcha-mango.jpg"
+        },
+        {
+          "id": "matcha-lychee",
+          "name": "Matcha Lychee",
+          "desc": "Refreshing blend of matcha and lychee, subtly sweet",
+          "price": 850,
+          "img": "/img/matcha-lychee.jpg"
+        },
+        {
+          "id": "matcha-yuzu",
+          "name": "Matcha Yuzu",
+          "desc": "A refreshing blend of matcha and yuzu — earthy with a citrus kick",
+          "price": 850,
+          "img": "/img/matcha-yuzu.jpg"
+        },
+        {
+          "id": "matcha-coconut",
+          "name": "Matcha Coconut",
+          "desc": "A smooth fusion of matcha and coconut — a refreshing, tropical flavour experience",
+          "price": 850,
+          "img": "/img/matcha-coconut.jpg"
+        },
+        {
+          "id": "matcha-strawberry",
+          "name": "Matcha Strawberry",
+          "desc": "Layers of matcha, creamy milk, and fresh strawberry puree",
+          "price": 850,
+          "img": "/img/matcha-strawberry.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Smoothies",
+      "items": [
+        {
+          "id": "sunny-yuzu-smoothie",
+          "name": "Sunny Yuzu Smoothie",
+          "desc": "Yuzu, mango, pineapple, Greek yoghurt and almond milk",
+          "price": 1100,
+          "img": "/img/sunny-yuzu-smoothie.jpg"
+        },
+        {
+          "id": "berry-pop-smoothie",
+          "name": "Berry Pop Smoothie",
+          "desc": "Raspberry, banana, honey, Greek yoghurt and almond milk",
+          "price": 1100,
+          "img": "/img/berry-pop-smoothie.jpg"
+        },
+        {
+          "id": "purple-cloud-smoothie",
+          "name": "Purple Cloud Smoothie",
+          "desc": "Blueberry, blackberry, honey, banana, Greek yoghurt and almond milk",
+          "price": 1000,
+          "img": "/img/purple-cloud-smoothie.jpg"
+        },
+        {
+          "id": "avocado-spin-smoothie",
+          "name": "Avocado Spin Smoothie",
+          "desc": "Avocado, spinach, condensed milk and full cream milk",
+          "price": 1100,
+          "img": "/img/avocado-spin-smoothie.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Thai Tea",
+      "items": [
+        {
+          "id": "thai-tea-brulee",
+          "name": "Thai Tea Brulee",
+          "desc": "Creamy Thai tea with a caramelised sugar crust",
+          "price": 800,
+          "img": "/img/thai-tea-brulee.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Coffee",
+      "items": [
+        {
+          "id": "ice-latte",
+          "name": "Iced Latte",
+          "desc": "Espresso with cold milk over ice — smooth and refreshing",
+          "price": 600,
+          "img": "/img/ice-latte.jpg"
+        },
+        {
+          "id": "ice-long-black",
+          "name": "Iced Long Black",
+          "desc": "Espresso over chilled water and ice — crisp and bold",
+          "price": 550,
+          "img": "/img/ice-long-black.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Soft Drinks",
+      "items": [
+        {
+          "id": "coke",
+          "name": "Coke",
+          "desc": "",
+          "price": 400,
+          "img": "/img/coke.jpg"
+        },
+        {
+          "id": "coke-zero",
+          "name": "Coke Zero",
+          "desc": "",
+          "price": 400,
+          "img": "/img/coke-zero.jpg"
+        },
+        {
+          "id": "sprite",
+          "name": "Sprite",
+          "desc": "",
+          "price": 400,
+          "img": "/img/sprite.jpg"
+        },
+        {
+          "id": "fanta",
+          "name": "Fanta",
+          "desc": "",
+          "price": 400,
+          "img": "/img/fanta.jpg"
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "desc": "Still drinking water",
+          "price": 300,
+          "img": "/img/water.jpg"
+        }
+      ]
+    }
+  ]
+}

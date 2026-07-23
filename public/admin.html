@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders — Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #171412; --panel: #221e1b; --panel2: #2b2622; --line: #3a332d;
+    --text: #f0eae2; --muted: #9c9184; --accent: #e07a4f;
+    --new: #e07a4f; --preparing: #d8a637; --ready: #58a86c; --completed: #6f6659;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { font-size: 1.25rem; font-weight: 800; }
+  .badge { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .badge.sq-on { background: #1d3a27; color: #7fd396; }
+  .badge.sq-off { background: #3a2e1d; color: #d8b06a; }
+  .spacer { flex: 1; }
+  .sound-btn {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    font: 600 0.85rem 'Inter', sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .sound-btn.on { border-color: var(--accent); color: var(--accent); }
+
+  .tabs { display: flex; gap: 8px; padding: 16px 24px 0; flex-wrap: wrap; }
+  .tab {
+    background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+    font: 600 0.85rem 'Inter', sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab .count { opacity: .8; margin-left: 4px; }
+
+  main { padding: 18px 24px 60px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); align-items: start; }
+  .empty { color: var(--muted); padding: 40px 0; grid-column: 1/-1; text-align: center; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .card.flash { animation: flash 1.2s ease 3; }
+  @keyframes flash { 0%,100% { border-color: var(--line); } 50% { border-color: var(--accent); box-shadow: 0 0 18px rgba(224,122,79,.4); } }
+  .card-top { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .oid { font-weight: 800; letter-spacing: 2px; font-size: 1.05rem; }
+  .status-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #171412; }
+  .st-new { background: var(--new); } .st-preparing { background: var(--preparing); }
+  .st-ready { background: var(--ready); } .st-completed { background: var(--completed); color: #ddd; }
+  .pickup { margin-left: auto; text-align: right; font-size: 0.8rem; color: var(--muted); }
+  .pickup b { display: block; color: var(--text); font-size: 0.95rem; }
+  .card-body { padding: 12px 16px; }
+  .cust { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+  .cust b { color: var(--text); }
+  .line { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 3px 0; }
+  .line .q { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .note { background: var(--panel2); border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; color: #d8c9a8; margin-top: 8px; }
+  .total { display: flex; justify-content: space-between; font-weight: 800; padding-top: 10px; margin-top: 8px; border-top: 1px dashed var(--line); }
+  .sq-line { font-size: 0.75rem; margin-top: 8px; }
+  .sq-line.ok { color: #7fd396; } .sq-line.fail { color: #d8b06a; }
+  .actions { display: flex; gap: 8px; padding: 0 16px 14px; }
+  .actions button {
+    flex: 1; border: none; border-radius: 10px; padding: 11px; cursor: pointer;
+    font: 700 0.85rem 'Inter', sans-serif; color: #171412;
+  }
+  .b-preparing { background: var(--preparing); } .b-ready { background: var(--ready); }
+  .b-completed { background: #8a8072; }
+  .b-del {
+    flex: 0 0 auto !important; width: 44px; background: var(--panel2) !important;
+    border: 1px solid #5a3030 !important; color: #d99090 !important; font-size: 1rem !important;
+  }
+  .b-del:hover { background: #4a2424 !important; }
+
+  #pin-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none;
+    align-items: center; justify-content: center; z-index: 100;
+  }
+  #pin-modal.show { display: flex; }
+  .pin-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; width: 300px; text-align: center; }
+  .pin-box input { width: 100%; margin: 14px 0; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 1.1rem; text-align: center; letter-spacing: 4px; }
+  .pin-box button { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 12px; font: 700 0.95rem 'Inter', sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔔 Takeaway Orders</h1>
+  <span class="badge" id="sq-badge">…</span>
+  <div class="spacer"></div>
+  <button class="sound-btn" id="sound-btn" onclick="toggleSound()">🔕 Sound off</button>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<main id="orders"><div class="empty">Loading orders…</div></main>
+
+<div id="pin-modal">
+  <div class="pin-box">
+    <h3>Staff PIN</h3>
+    <input id="pin-input" type="password" inputmode="numeric" placeholder="••••">
+    <button onclick="submitPin()">Unlock</button>
+  </div>
+</div>
+
+<script>
+let orders = [];
+let knownIds = null;          // null until first successful load
+let filter = 'active';
+let soundOn = false;
+let audioCtx = null;
+let pin = localStorage.getItem('admin_pin') || '';
+
+const $ = id => document.getElementById(id);
+const money = c => '$' + (c / 100).toFixed(2);
+const STATUSES = ['new', 'preparing', 'ready', 'completed'];
+const NEXT = { new: ['preparing', 'ready'], preparing: ['ready'], ready: ['completed'], completed: [] };
+const LABEL = { preparing: '👨‍🍳 Preparing', ready: '✅ Ready', completed: '📦 Picked up' };
+
+function toggleSound() {
+  soundOn = !soundOn;
+  if (soundOn && !audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const b = $('sound-btn');
+  b.textContent = soundOn ? '🔔 Sound on' : '🔕 Sound off';
+  b.classList.toggle('on', soundOn);
+  if (soundOn) beep();
+}
+
+function beep() {
+  if (!soundOn || !audioCtx) return;
+  [0, 0.18].forEach((delay, i) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = i ? 1320 : 880; o.type = 'sine';
+    const t = audioCtx.currentTime + delay;
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    o.start(t); o.stop(t + 0.4);
+  });
+}
+
+async function api(path, opts = {}) {
+  opts.headers = Object.assign({ 'X-Admin-Pin': pin }, opts.headers || {});
+  const res = await fetch(path, opts);
+  if (res.status === 401) { $('pin-modal').classList.add('show'); throw new Error('pin'); }
+  return res.json();
+}
+
+function submitPin() {
+  pin = $('pin-input').value;
+  localStorage.setItem('admin_pin', pin);
+  $('pin-modal').classList.remove('show');
+  refresh();
+}
+
+async function refresh() {
+  let data;
+  try { data = await api('/api/orders'); } catch (e) { return; }
+  const badge = $('sq-badge');
+  if (data.square_configured) { badge.textContent = 'Square: linked'; badge.className = 'badge sq-on'; }
+  else { badge.textContent = 'Square: not linked'; badge.className = 'badge sq-off'; }
+
+  const fresh = data.orders.filter(o => knownIds && !knownIds.has(o.id));
+  orders = data.orders;
+  if (knownIds === null) knownIds = new Set();
+  orders.forEach(o => knownIds.add(o.id));
+  render(fresh.map(o => o.id));
+  if (fresh.length) { beep(); document.title = '(' + fresh.length + ' new!) Orders'; setTimeout(() => document.title = 'Orders — Dashboard', 4000); }
+}
+
+function counts() {
+  const c = { active: 0 };
+  STATUSES.forEach(s => c[s] = 0);
+  orders.forEach(o => { c[o.status]++; if (o.status !== 'completed') c.active++; });
+  return c;
+}
+
+function render(flashIds = []) {
+  const c = counts();
+  $('tabs').innerHTML = [
+    ['active', 'Active'], ['new', 'New'], ['preparing', 'Preparing'], ['ready', 'Ready'], ['completed', 'Done'], ['all', 'All']
+  ].map(([key, label]) =>
+    `<button class="tab ${filter === key ? 'active' : ''}" onclick="filter='${key}';render()">${label}<span class="count">${key === 'all' ? orders.length : c[key] ?? ''}</span></button>`
+  ).join('');
+
+  const shown = orders.filter(o =>
+    filter === 'all' ? true : filter === 'active' ? o.status !== 'completed' : o.status === filter);
+  if (!shown.length) { $('orders').innerHTML = '<div class="empty">No orders here yet. New bookings appear automatically.</div>'; return; }
+
+  $('orders').innerHTML = shown.map(o => `
+    <div class="card ${flashIds.includes(o.id) ? 'flash' : ''}">
+      <div class="card-top">
+        <span class="oid">${o.id}</span>
+        <span class="status-pill st-${o.status}">${o.status}</span>
+        <div class="pickup">pickup<b>${esc(pickupLabel(o))}</b></div>
+      </div>
+      <div class="card-body">
+        <div class="cust"><b>${esc(o.name)}</b> · ${esc(o.phone)}</div>
+        ${o.items.map(i => `<div class="line"><span><span class="q">${i.qty}×</span>${esc(i.name)}</span><span>${money(i.price * i.qty)}</span></div>`).join('')}
+        ${o.note ? `<div class="note">📝 ${esc(o.note)}</div>` : ''}
+        <div class="total"><span>Total (pay at pickup)</span><span>${money(o.total)}</span></div>
+        ${o.square ? (o.square.pushed
+          ? `<div class="sq-line ok">✓ Sent to Square${o.square.square_order_id ? ' · ' + esc(o.square.square_order_id) : ''}</div>`
+          : `<div class="sq-line fail">⚠ Not in Square: ${esc(o.square.reason || '')}</div>`) : ''}
+      </div>
+      <div class="actions">
+        ${NEXT[o.status].map(s => `<button class="b-${s}" onclick="setStatus('${o.id}','${s}')">${LABEL[s]}</button>`).join('')}
+        <button class="b-del" title="Delete this order" onclick="delOrder('${o.id}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function pickupLabel(o) {
+  const now = new Date();
+  const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  const day = o.pickup_date === today ? 'Today' :
+    new Date(o.pickup_date + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  return day + ' ' + o.pickup_label;
+}
+
+async function delOrder(id) {
+  if (!confirm('Delete order ' + id + '? This cannot be undone.')) return;
+  try {
+    await api('/api/orders/' + id, { method: 'DELETE' });
+    orders = orders.filter(o => o.id !== id);
+    render();
+  } catch (e) { /* pin modal already shown */ }
+}
+
+async function setStatus(id, status) {
+  try {
+    await api('/api/orders/' + id + '/status', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status })
+    });
+    const o = orders.find(x => x.id === id);
+    if (o) o.status = status;
+    render();
+  } catch (e) { /* pin modal already shown */ }
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
